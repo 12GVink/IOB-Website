@@ -1,0 +1,1010 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+/*-------------------------------------*\
+	Animations
+\*-------------------------------------*/
+@keyframes rotating {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/*-------------------------------------*\
+	Reset & Base Typography
+\*-------------------------------------*/
+
+*,
+*::after,
+*::before {
+	box-sizing: border-box;
+}
+
+html {
+	overflow-x: hidden;
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--iob-bg);
+	color: var(--iob-ink);
+	font-family: $font--light;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.7;
+	overflow-x: hidden;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+
+	@media (min-width: $brk--tablet) {
+		font-size: 17px;
+	}
+
+	&.menu-open {
+		overflow: hidden;
+	}
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: $font--heavy;
+	font-weight: 900;
+	color: var(--iob-heading);
+	letter-spacing: -0.025em;
+	line-height: 1.1;
+	margin-top: 0;
+}
+
+h1 {
+	font-size: clamp(2.25rem, 5vw, 4rem);
+}
+
+h2 {
+	font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+	margin: 1.5em 0 0.6em;
+}
+
+h3 {
+	font-size: clamp(1.25rem, 2vw, 1.6rem);
+	margin: 1.1em 0 0.45em;
+}
+
+p {
+	margin: 0 0 1.25rem;
+	line-height: 1.75;
+	color: var(--iob-ink);
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+}
+
+a {
+	color: var(--iob-link);
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 3px;
+	transition: color $transition--fast;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--iob-link-hover);
+	}
+}
+
+blockquote {
+	margin: 1.75rem 0;
+	padding: 1rem 1.5rem;
+	border-left: 4px solid var(--iob-secondary);
+	background: var(--iob-surface-alt);
+	font-style: italic;
+	text-align: left;
+}
+
+// WordPress Block Editor (Gutenberg) support for non-technical editors
+.aligncenter {
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	text-align: center;
+}
+
+.alignwide {
+	max-width: $container-max;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.wp-block-image {
+	margin: 1.75rem 0;
+
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+}
+
+.wp-block-button__link {
+	border-radius: 0;
+	background-color: var(--iob-secondary);
+	color: var(--iob-secondary-text);
+	font-family: $font--heavy;
+	font-weight: 800;
+}
+
+.section {
+	&__title {
+		@include diagonalAccent(var(--iob-secondary));
+	}
+}
+
+/*-------------------------------------*\
+	Buttons (Sharp svid.nl Style)
+\*-------------------------------------*/
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	padding: 0.9rem 1.75rem;
+	margin: 0.25rem 0;
+	border-radius: 0;
+	border: 2px solid transparent;
+	background: var(--iob-secondary);
+	color: var(--iob-secondary-text);
+	text-decoration: none;
+	font-size: 0.92rem;
+	font-weight: 800;
+	font-family: $font--heavy;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background-color $transition--fast, color $transition--fast, border-color $transition--fast, transform $transition--fast, box-shadow $transition--fast;
+
+	i,
+	.fa {
+		transition: transform $transition--fast;
+	}
+
+	&:hover,
+	&:focus-visible {
+		background: var(--iob-secondary-hover);
+		color: var(--iob-secondary-text);
+		outline: none;
+		transform: translateY(-2px);
+		box-shadow: 0 8px 20px rgba(22, 22, 22, 0.16);
+
+		.fa-arrow-right {
+			transform: translateX(4px);
+		}
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--iob-accent);
+		outline-offset: 3px;
+	}
+
+	&--signup {
+		display: inline-flex;
+	}
+
+	&--light {
+		background: transparent;
+		border-color: var(--iob-ink);
+		color: var(--iob-ink);
+
+		&:hover,
+		&:focus-visible {
+			background: var(--iob-ink);
+			border-color: var(--iob-ink);
+			color: #fff;
+		}
+	}
+
+	&--white {
+		background: transparent;
+		border-color: #fff;
+		color: #fff;
+
+		&:hover,
+		&:focus-visible {
+			background: #fff;
+			border-color: #fff;
+			color: #161616;
+		}
+	}
+
+	&--loading,
+	&--success {
+		display: none;
+		font-family: fontawesome;
+	}
+
+	@each $socialnetwork, $color in $social {
+		&--#{$socialnetwork} {
+			@include button-background($color);
+		}
+	}
+
+	&--social,
+	.pri-footer__social-list &.button--social,
+	.contact__social &.button--social {
+		background: var(--iob-social-bg);
+		color: var(--iob-social-text);
+
+		&:hover,
+		&:focus-visible {
+			background: var(--iob-social-hover);
+			color: var(--iob-social-text);
+		}
+	}
+}
+
+/*-------------------------------------*\
+	Header & Navigation (Seamless svid.nl Bar)
+\*-------------------------------------*/
+
+.bies {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 1030;
+	background-color: var(--iob-accent);
+	padding: 0 1rem;
+	transition: box-shadow $transition--fast;
+
+	@media (min-width: $brk--real-phone) {
+		padding: 0 64px;
+	}
+
+	// Continuous diagonal edge parallel under the ID logo from the left viewport edge (left: 0) into the navbar bottom
+	&::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 110px;
+		height: 101px;
+		background-color: var(--iob-accent);
+		clip-path: polygon(0 0, 100% 0, 100% #{$header-height-mobile}, 0 100%);
+		pointer-events: none;
+
+		@media (min-width: $brk--real-phone) {
+			width: 164px;
+			height: 133px;
+			clip-path: polygon(0 0, 100% 0, 100% #{$header-height}, 0 100%);
+		}
+	}
+
+	body.admin-bar & {
+		top: 46px;
+
+		@media (min-width: 783px) {
+			top: 32px;
+		}
+	}
+
+	&--scrolled {
+		box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16);
+	}
+
+	&__inner {
+		position: relative;
+		width: 100%;
+		height: $header-height-mobile;
+		padding-left: 104px;
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+
+		@media (min-width: $brk--real-phone) {
+			height: $header-height;
+			padding-left: 128px;
+		}
+	}
+
+	&__brand {
+		position: absolute;
+		left: 0;
+		top: 0;
+		z-index: 1040;
+		display: block;
+		padding: 0;
+		margin: 0;
+		background: transparent;
+		text-decoration: none;
+	}
+
+	// Pure white ID logo with transparent "ID" cutout, spaced from left edge like svid.nl
+	&__image {
+		display: block;
+		width: 74px;
+		height: 74px;
+		object-fit: contain;
+		transition: all 200ms ease-in-out;
+
+		@media (min-width: $brk--real-phone) {
+			width: 96px;
+			height: 96px;
+		}
+	}
+}
+
+.menu-toggle {
+	position: absolute;
+	top: 50%;
+	right: 0;
+	transform: translateY(-50%);
+	z-index: 1050;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0.5rem;
+	background: transparent;
+	border: none;
+	color: var(--iob-nav-text);
+	cursor: pointer;
+
+	@media (min-width: $brk--tablet) {
+		display: none;
+	}
+
+	&__bars {
+		position: relative;
+		display: block;
+		width: 24px;
+		height: 2.5px;
+		background: var(--iob-nav-text);
+		transition: background-color 200ms ease-in-out;
+
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			left: 0;
+			width: 24px;
+			height: 2.5px;
+			background: var(--iob-nav-text);
+			transition: transform 200ms ease-in-out, top 200ms ease-in-out;
+		}
+
+		&::before {
+			top: -7px;
+		}
+
+		&::after {
+			top: 7px;
+		}
+	}
+
+	&.opened {
+		.menu-toggle__bars {
+			background: transparent;
+
+			&::before {
+				top: 0;
+				transform: rotate(45deg);
+			}
+
+			&::after {
+				top: 0;
+				transform: rotate(-45deg);
+			}
+		}
+	}
+}
+
+.primary-menu {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100vh;
+	padding-top: $header-height-mobile;
+	background-color: var(--iob-accent);
+	overflow-y: auto;
+	transform: translateX(100%);
+	transition: transform 240ms ease-in-out;
+	z-index: 1035;
+
+	@media (min-width: $brk--real-phone) {
+		padding-top: $header-height;
+	}
+
+	&.opened {
+		transform: translateX(0);
+	}
+
+	&__list {
+		margin: 0;
+		padding: 1.5rem 0 2rem;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.menu-item {
+		position: relative;
+
+		&:not(:first-child) {
+			border-top: 1px solid rgba(255, 255, 255, 0.2);
+		}
+
+		&:last-child {
+			border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+		}
+
+		a {
+			display: block;
+			padding: 0.85rem 2rem;
+			color: var(--iob-nav-text);
+			text-decoration: none;
+			font-family: $font--light;
+			font-size: 1.15rem;
+			font-weight: 500;
+			line-height: 1.25;
+			transition: all 200ms ease-in-out;
+
+			&:hover,
+			&:focus-visible {
+				color: var(--iob-nav-text);
+				font-weight: 700;
+			}
+		}
+
+		&.current-menu-item > a,
+		&.current-menu-ancestor > a {
+			font-weight: 800;
+		}
+	}
+
+	.sub-menu {
+		list-style: none;
+		margin: 0;
+		padding: 0 0 0.5rem 1.25rem;
+
+		.menu-item {
+			border: none;
+
+			a {
+				font-size: 1rem;
+				padding: 0.55rem 1.5rem;
+				color: rgba(255, 255, 255, 0.9);
+			}
+		}
+	}
+
+	@media (min-width: $brk--tablet) {
+		position: relative;
+		top: unset;
+		left: unset;
+		width: auto;
+		height: auto;
+		padding: 0;
+		background-color: transparent;
+		overflow: visible;
+		transform: none;
+		z-index: 1;
+
+		&__list {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			padding: 0;
+			margin: 0;
+		}
+
+		.menu-item {
+			margin-block: 0.25rem;
+			border: none !important;
+
+			&:not(:last-child) {
+				margin-right: 1.25rem;
+
+				@media (min-width: $brk--large-desktop) {
+					margin-right: 2rem;
+				}
+			}
+
+			a {
+				padding: 0.25rem 0;
+				font-size: 1.2rem;
+				font-weight: 500;
+				color: var(--iob-nav-text);
+				white-space: nowrap;
+
+				&:hover,
+				&:focus-visible {
+					color: var(--iob-nav-text);
+					font-weight: 700;
+					text-decoration: none;
+				}
+			}
+
+			&.current-menu-item > a,
+			&.current-menu-ancestor > a {
+				font-weight: 700;
+				text-decoration: underline;
+				text-underline-offset: 6px;
+				text-decoration-thickness: 2px;
+			}
+		}
+
+		// Crisp white dropdown menu with black text turning accent on hover — exact svid.nl style
+		.sub-menu {
+			position: absolute;
+			top: calc(100% + 12px);
+			left: 0;
+			min-width: 210px;
+			margin: 0;
+			padding: 0.5rem 0;
+			background-color: #fff;
+			box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+			opacity: 0;
+			visibility: hidden;
+			transform: translateY(6px);
+			transition: opacity 180ms ease-in-out, transform 180ms ease-in-out, visibility 180ms ease-in-out;
+
+			&::before {
+				content: '';
+				position: absolute;
+				top: -14px;
+				left: 0;
+				right: 0;
+				height: 14px;
+			}
+
+			.menu-item {
+				margin: 0;
+
+				a {
+					padding: 0.55rem 1.15rem;
+					font-size: 1rem;
+					font-weight: 500;
+					color: #000;
+					text-decoration: none;
+
+					&:hover,
+					&:focus-visible {
+						color: var(--iob-accent);
+						background-color: rgba(237, 43, 131, 0.06);
+						font-weight: 700;
+					}
+				}
+			}
+		}
+
+		.menu-item:hover > .sub-menu,
+		.menu-item:focus-within > .sub-menu {
+			opacity: 1;
+			visibility: visible;
+			transform: translateY(0);
+		}
+	}
+}
+
+/*-------------------------------------*\
+	Hero (Front-page Diagonal Editorial)
+\*-------------------------------------*/
+
+.section {
+	&--hero {
+		position: relative;
+		width: 100%;
+		min-height: clamp(580px, 86vh, 800px);
+		display: flex;
+		align-items: center;
+		padding: calc(#{$header-height} + 4rem) $pad clamp(5.5rem, 10vw, 8.5rem);
+		background: var(--iob-banner-bg);
+		color: var(--iob-hero-text);
+		overflow: hidden;
+		clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4.5vw), 0 100%);
+
+		@media (max-width: $brk--phone) {
+			min-height: 540px;
+			padding: calc(#{$header-height-mobile} + 3.5rem) $pad 5rem;
+			clip-path: polygon(0 0, 100% 0, 100% calc(100% - 32px), 0 100%);
+		}
+
+		&::after {
+			content: '';
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			height: calc(4.5vw + 7px);
+			background: var(--iob-accent);
+			clip-path: polygon(0 calc(100% - 7px), 100% 0, 100% 7px, 0 100%);
+			z-index: 3;
+			pointer-events: none;
+
+			@media (max-width: $brk--phone) {
+				height: 38px;
+			}
+		}
+
+		&__background {
+			position: absolute;
+			inset: 0;
+			z-index: 0;
+			background-size: cover;
+			background-position: center;
+			transform: scale(1.02);
+
+			&::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					118deg,
+					rgba(22, 22, 22, 0.84) 0%,
+					rgba(22, 22, 22, 0.64) 55%,
+					rgba(237, 43, 131, 0.34) 100%
+				);
+			}
+		}
+
+		&__inner {
+			position: relative;
+			z-index: 2;
+			width: 100%;
+			max-width: $container-max;
+			margin: 0 auto;
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+			align-items: center;
+			text-align: left;
+
+			@media (min-width: $brk--tablet) {
+				grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+				gap: 4.5rem;
+			}
+		}
+
+		&__container {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 1.25rem;
+
+			&--kick {
+				display: flex;
+				justify-content: flex-start;
+				align-items: center;
+				text-align: left;
+
+				@media (min-width: $brk--tablet) {
+					justify-content: flex-end;
+					align-items: flex-end;
+					padding-left: 3rem;
+				}
+			}
+		}
+
+		&__logo {
+			display: block;
+			width: auto;
+			max-width: 240px;
+			max-height: 120px;
+			height: auto;
+			margin-bottom: 0.25rem;
+			filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.28));
+		}
+
+		&__title {
+			margin: 0;
+			color: var(--iob-hero-text);
+			font-size: clamp(2.25rem, 4.4vw, 3.6rem);
+			font-weight: 900;
+			letter-spacing: -0.025em;
+			line-height: 1.06;
+
+			&::after {
+				display: none;
+			}
+		}
+
+		// Large, prominent fair date badge placed right below IDE Business Fair
+		&__date {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.65rem;
+			margin: 0;
+			padding: 0.7rem 1.75rem 0.7rem 1.35rem;
+			background: var(--iob-accent);
+			color: var(--iob-accent-text);
+			font-family: $font--heavy;
+			font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+			font-weight: 800;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			line-height: 1.2;
+			clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+		}
+
+		&__actions {
+			margin-top: 0.35rem;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: flex-start;
+			gap: 1rem;
+		}
+
+		// Iconic large "Kickstart your career" display headline with hard black drop shadow
+		&__kickstart {
+			margin: 0;
+			color: var(--iob-hero-text);
+			font-family: $font--heavy;
+			font-size: clamp(2.6rem, 5.4vw, 5.15rem);
+			font-weight: 900;
+			line-height: 1.18;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			text-shadow: 6px 6px 0px #000;
+		}
+	}
+}
+
+/*-------------------------------------*\
+	Stats Strip
+\*-------------------------------------*/
+
+.section {
+	&--stats {
+		position: relative;
+		z-index: 4;
+		margin-top: -2.25rem;
+		padding: 0 $pad 1rem;
+
+		.section__wrapper {
+			max-width: $container-max;
+			background: var(--iob-surface);
+			border: 1px solid var(--iob-border);
+			border-top: 4px solid var(--iob-tile-accent);
+			box-shadow: 0 18px 44px rgba(22, 22, 22, 0.07);
+			padding: 0;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		}
+
+		&__group {
+			padding: 2rem 1.5rem;
+			text-align: center;
+			border-bottom: 1px solid var(--iob-border);
+
+			@media (min-width: $brk--phone) {
+				border-bottom: none;
+				border-right: 1px solid var(--iob-border);
+
+				&:last-child {
+					border-right: none;
+				}
+			}
+		}
+	}
+}
+
+.stat {
+	&__value {
+		margin: 0 0 0.35rem;
+		font-family: $font--heavy;
+		font-size: clamp(2.25rem, 4vw, 3.25rem);
+		font-weight: 900;
+		line-height: 1;
+		color: var(--iob-tile-accent);
+		letter-spacing: -0.03em;
+	}
+
+	&__description {
+		margin: 0;
+		font-family: $font--heavy;
+		font-size: 0.85rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--iob-ink-muted);
+	}
+}
+
+/*-------------------------------------*\
+	Editorial Fair Intro (Centered Block, Left-Aligned Text)
+\*-------------------------------------*/
+
+.section {
+	&__wrapper {
+		&--fair {
+			max-width: $container-narrow;
+			margin: 0 auto;
+			text-align: left;
+
+			.fair-intro__body {
+				font-size: 1.125rem;
+				line-height: 1.8;
+				color: var(--iob-ink);
+				text-align: left;
+
+				p {
+					color: var(--iob-ink);
+				}
+			}
+		}
+	}
+}
+
+/*-------------------------------------*\
+	Footer (Classic ID Footer Layout)
+\*-------------------------------------*/
+.pri-footer {
+	width: 100%;
+	margin-top: 3rem;
+	background: var(--iob-dark);
+	border-top: 4px solid var(--iob-accent);
+	color: var(--iob-footer-text);
+	padding: 2.5rem $pad 3rem;
+
+	&__inner {
+		max-width: $container-max;
+		margin: 0 auto;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2.25rem;
+		align-items: start;
+		text-align: left;
+
+		@media (min-width: $brk--phone) {
+			grid-template-columns: 1.25fr 1fr 1fr;
+			gap: 3rem;
+		}
+	}
+
+	&__col {
+		min-width: 0;
+	}
+
+	&__logo-link {
+		display: block;
+		width: fit-content;
+		margin: 0.5rem 0 1.25rem;
+	}
+
+	// Explicit width prevents viewBox-only SVG from collapsing to 0px
+	&__logo {
+		display: block;
+		width: 16rem;
+		max-width: 100%;
+		height: auto;
+	}
+
+	&__name {
+		color: var(--iob-footer-text);
+		font-family: $font--heavy;
+		font-weight: 800;
+	}
+
+	&__paragraph {
+		color: var(--iob-footer-text);
+		opacity: 0.9;
+		font-size: 0.95rem;
+		line-height: 1.7;
+
+		&--small {
+			margin-top: 1rem;
+			font-size: 0.82rem;
+			opacity: 0.7;
+		}
+	}
+
+	&__link {
+		color: var(--iob-footer-text);
+		text-decoration: none;
+		transition: color $transition--fast;
+
+		&:focus-visible,
+		&:hover {
+			color: var(--iob-accent);
+			text-decoration: underline;
+		}
+	}
+
+	&__heading {
+		margin: 0.5rem 0 1rem;
+		color: var(--iob-footer-text);
+		font-family: $font--heavy;
+		font-size: 1.5rem;
+		font-weight: 800;
+		letter-spacing: -0.01em;
+	}
+
+	&__social-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+
+		.button {
+			padding: 0.65rem 1.15rem;
+			font-size: 0.85rem;
+		}
+	}
+}
+
+.sitemap {
+	overflow: hidden;
+	color: var(--iob-footer-text);
+
+	&__list,
+	&__sub-menu {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	&__sub-menu {
+		padding-left: 1rem;
+		margin-top: 0.2rem;
+		border-left: 1px solid rgba(255, 255, 255, 0.2);
+	}
+
+	&__link {
+		display: block;
+		padding: 0.25rem 0;
+		font-size: 0.95rem;
+	}
+}
+
+/*-------------------------------------*\
+	404 Page (Centered Block, Left-Aligned Text)
+\*-------------------------------------*/
+
+.page-404 {
+	@include pageBanner();
+	min-height: 55vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+
+	&__inner {
+		position: relative;
+		z-index: 2;
+		max-width: $container-narrow;
+		width: 100%;
+		margin: 0 auto;
+		text-align: left;
+	}
+
+	&__title {
+		color: var(--iob-hero-text);
+		margin-bottom: 1rem;
+	}
+
+	&__sub-title {
+		max-width: 600px;
+		margin: 0 0 2rem;
+		color: var(--iob-hero-text);
+		opacity: 0.86;
+		font-size: 1.25rem;
+		font-weight: 500;
+		line-height: 1.5;
+	}
+
+	&__url {
+		color: var(--iob-secondary);
+		font-weight: 800;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--iob-hero-text);
+		}
+	}
+}

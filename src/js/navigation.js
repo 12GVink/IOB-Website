@@ -1,30 +1,46 @@
-function menuToggler () {
+export function menuToggler($) {
+	var menuToggle = $('.js-menu-toggle');
+	var menu = $('.primary-menu');
+	var body = $('body');
 
-	var menuToggle = $('.js-menu-toggle'),
-		menu = $('.primary-menu');
+	if (!menuToggle.length || !menu.length) {
+		return;
+	}
 
-	menuToggle.click(function () {
-		menu.toggleClass('opened');
-		menuToggle.toggleClass('opened');
+	function setOpen(isOpen) {
+		menu.toggleClass('opened', isOpen);
+		menuToggle.toggleClass('opened', isOpen);
+		menuToggle.attr('aria-expanded', isOpen ? 'true' : 'false');
+		body.toggleClass('menu-open', isOpen);
+	}
+
+	menuToggle.on('click', function () {
+		setOpen(!menu.hasClass('opened'));
 	});
 
-}
-
-function menuSticky() {
-	var menu = $('.primary-menu');
-	var biesImage = $('.bies__image');
-	var posFromTop = menu.offset().top
-
-	$(window).scroll(function() {
-		var scroll = $(window).scrollTop();
-
-		if (scroll > posFromTop) {
-			menu.addClass("primary-menu--sticky");
-			biesImage.addClass("bies__image--sticky");
-		} else {
-			menu.removeClass("primary-menu--sticky");
-			biesImage.removeClass("bies__image--sticky");
+	$(document).on('keydown', function (e) {
+		if (e.key === 'Escape' && menu.hasClass('opened')) {
+			setOpen(false);
 		}
 	});
+}
 
+export function menuSticky($) {
+	var header = $('.bies');
+	var menu = $('.primary-menu');
+	var biesImage = $('.bies__image');
+
+	if (!header.length) {
+		return;
+	}
+
+	function updateHeader() {
+		var isScrolled = $(window).scrollTop() > 24;
+		header.toggleClass('bies--scrolled', isScrolled);
+		menu.toggleClass('primary-menu--sticky', isScrolled);
+		biesImage.toggleClass('bies__image--sticky', isScrolled);
+	}
+
+	updateHeader();
+	$(window).on('scroll', updateHeader);
 }

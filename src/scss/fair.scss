@@ -1,104 +1,110 @@
-/*-------------------------------------*\
-	IOB-WEBSITE WORDPRESS THEME: FAIR
-	See style.css for the WP info.
-	- Nils Westhoff
-
-	companies.scss:
-	+ front-page styles
-	+ fair page styles
-\*-------------------------------------*/
-
-
-
-
+@use 'variables' as *;
 
 /*-------------------------------------*\
-	Front-page styles
-\*-------------------------------------*/
-
-
-
-
-
-/*-------------------------------------*\
-	Page styles
+	FAIR & CONTACT PAGES (svid.nl Style)
 \*-------------------------------------*/
 
 .fair {
 	&__top {
-		padding: .1rem 5%;
-		margin: 0;
-		background: $accent;
-		display: flex;
-		justify-content: center;
+		@include pageBanner();
+	}
+
+	&__inner {
+		position: relative;
+		z-index: 2;
+		max-width: $container-max;
+		margin: 0 auto;
 	}
 
 	&__title {
-		font-size: 4em;
-		line-height: 1em;
-		color: $background--light;
+		margin: 0;
+		color: var(--iob-hero-text);
+		font-size: clamp(2.25rem, 5vw, 3.75rem);
+		line-height: 1.05;
 
-		@include fatUnderline();
-
-		@media (max-width: $brk--phone) {
-			font-size: 2.6em;
-		}
+		@include diagonalAccent(var(--iob-secondary), 80px, 6px);
 	}
 
 	&__descr {
-		font-size: 1.3em;
+		max-width: $container-narrow;
+		margin: 0 auto;
+		font-size: 1.1rem;
+		line-height: 1.8;
+		color: var(--iob-ink);
+		text-align: left;
+
+		p {
+			color: var(--iob-ink);
+		}
+	}
+
+	&__map-frame {
+		max-width: $container-max;
+		margin: 0 auto;
+		padding: 1.25rem;
+		background: var(--iob-surface);
+		border: 1px solid var(--iob-border);
+		border-bottom: 4px solid var(--iob-tile-accent);
+		box-shadow: 0 16px 40px rgba(22, 22, 22, 0.06);
 	}
 
 	&__map {
+		display: block;
+		width: 100%;
 		max-width: 100%;
-		align-self: flex-start;
+		height: auto;
 	}
 }
 
+/*-------------------------------------*\
+	Contact & Committee Layout
+\*-------------------------------------*/
 
+.contact__social {
+	max-width: $container-narrow;
+	margin: 2rem auto 0;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	gap: 0.75rem;
+}
 
+.section__wrapper--committee {
+	max-width: $container-narrow;
+	margin: 0 auto;
+	text-align: left;
+}
 
+.committee {
+	&__image {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin: 0 0 1.75rem;
+		border: 2px solid var(--iob-secondary);
+	}
+
+	&__info {
+		font-size: 1.05rem;
+		line-height: 1.75;
+		color: var(--iob-ink);
+	}
+}
 
 /*-------------------------------------*\
 	Program Styles
 \*-------------------------------------*/
 
 .section {
-	&__subtitle {
-		color: $accent;
-	}
-
 	&--fair {
-		max-width: 960px;
+		max-width: $container-max;
 		margin: 0 auto;
-		display: flex;
-		flex-flow: row wrap;
-		align-items: flex-start;
-	}
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2rem;
 
-	&__wrapper {
-		&--fair {
-			justify-content: flex-start;
-			flex-basis: 50%;
-
-			h3 {
-				margin: 0 0 .4rem;
-			}
-
-			h4 {
-				margin: 0;
-			}
-
-			h5 {
-				font-family: $font--light;
-				font-weight: normal;
-				margin: .4rem 0;
-			}
-
-			@media (max-width: $brk--phone) {
-				flex-basis: 100%;
-				padding: 1rem;
-			}
+		@media (min-width: $brk--phone) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 }

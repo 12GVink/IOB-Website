@@ -1,9 +1,10 @@
-jQuery(document).ready(onDocReady);
+import { menuToggler, menuSticky } from './navigation.js';
+import { formhandling } from './formhandling.js';
+import { showParticipants } from './show-participants.js';
 
-function onDocReady () {
-	var $ = jQuery;
-	menuToggler();
-	menuSticky();
-	formhandling();
-	show_participants();
-}
+jQuery(function ($) {
+	menuToggler($);
+	menuSticky($);
+	formhandling($);
+	showParticipants($);
+});

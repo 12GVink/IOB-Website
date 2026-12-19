@@ -1,218 +1,353 @@
-/*-------------------------------------*\
-	IOB-WEBSITE WORDPRESS THEME: EVENTS
-	See style.css for the WP info.
-	- Nils Westhoff
-
-	companies.scss:
-	+ front-page styles
-	+ events archive styles
-	+ single event styles
-\*-------------------------------------*/
-
-
-
-
+@use 'sass:color';
+@use 'variables' as *;
 
 /*-------------------------------------*\
-	Front-page styles
+	EVENTS (svid.nl Diagonal Cards & Prose)
 \*-------------------------------------*/
+
+.section__wrapper--events {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.75rem;
+
+	@media (min-width: $brk--phone) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@media (min-width: $brk--tablet) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
 
 .event {
 	&--small {
-		flex-basis: 33.33%;
-		flex-grow: 1;
-		padding: 0 $pad 2*$pad;
+		display: flex;
+		flex-direction: column;
+		background: var(--iob-surface);
+		border: 1px solid var(--iob-border);
+		border-bottom: 3px solid transparent;
+		transition: transform $transition--fast, box-shadow $transition--fast, border-color $transition--fast;
 
-		img {
-			width: 100%;
-			height: auto;
-		}
+		&:hover {
+			transform: translateY(-5px);
+			border-bottom-color: var(--iob-tile-accent);
+			box-shadow: 0 18px 38px rgba(22, 22, 22, 0.09);
 
-		a {
-			text-decoration: none;
-			color: black;
-
-			&:hover, &:focus {
-				text-decoration: underline;
+			.event--small__media img {
+				transform: scale(1.04);
 			}
 		}
 
-		@media (max-width: $brk--real-phone) {
-			flex-basis: 100%;
-			padding: 0 $pad $pad;
+		&__media {
+			display: block;
+			position: relative;
+			aspect-ratio: 16 / 10;
+			overflow: hidden;
+			background: var(--iob-dark);
+			clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+
+			img {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: transform 360ms $transition--cubic;
+			}
+		}
+
+		&__placeholder {
+			width: 100%;
+			height: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: linear-gradient(135deg, var(--iob-dark) 0%, #26262e 100%);
+			color: var(--iob-tile-accent);
+			font-size: 2.5rem;
+		}
+
+		&__body {
+			display: flex;
+			flex-direction: column;
+			flex: 1;
+			padding: 1.25rem 1.4rem 1.5rem;
+		}
+
+		&__date {
+			display: block;
+			margin-bottom: 0.45rem;
+			font-family: $font--heavy;
+			font-size: 0.8rem;
+			font-weight: 800;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--iob-tile-accent);
+		}
+
+		&__title {
+			margin: 0 0 0.75rem;
+			font-size: 1.25rem;
+			font-weight: 900;
+			line-height: 1.2;
+
+			a {
+				color: var(--iob-tile-title);
+				text-decoration: none;
+
+				&:hover,
+				&:focus-visible {
+					color: var(--iob-tile-accent);
+				}
+			}
+		}
+
+		&__location {
+			margin: auto 0 0;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.45rem;
+			font-size: 0.88rem;
+			color: var(--iob-ink-muted);
+
+			.fa {
+				color: var(--iob-tile-accent);
+			}
 		}
 	}
 }
 
-
-
-
-
 /*-------------------------------------*\
-	Archive styles
+	Archive Header
 \*-------------------------------------*/
 
 .event {
 	&--archive {
 		&__top {
-			padding: .1rem 5%;
-			margin: 0;
-			background: $accent;
-			display: flex;
-			justify-content: center;
+			@include pageBanner();
+		}
+
+		&__inner {
+			position: relative;
+			z-index: 2;
+			max-width: $container-max;
+			margin: 0 auto;
 		}
 
 		&__title {
-			font-size: 4em;
-			line-height: 1em;
-			color: $background--light;
+			margin: 0;
+			color: var(--iob-hero-text);
+			font-size: clamp(2.25rem, 5vw, 3.75rem);
+			line-height: 1.05;
 
-			@include fatUnderline();
-
-			@media (max-width: $brk--phone) {
-				font-size: 2.6em;
-			}
-		}
-
-		&__descr {
-			font-size: 1.3em;
+			@include diagonalAccent(var(--iob-secondary), 80px, 6px);
 		}
 	}
 }
 
+.events__section-header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap: 1.25rem;
+	max-width: $container-max;
+	margin: 0 auto;
+	padding: clamp(3rem, 6vw, 4.5rem) $pad 1.5rem;
 
-
-
+	.section__title {
+		margin: 0;
+	}
+}
 
 /*-------------------------------------*\
-	Single event styles
+	Single Event
 \*-------------------------------------*/
 
 .event {
 	&--single {
 		&__top {
-			width: 100%;
-			padding: .1rem 0;
-			margin-bottom: 3rem;
-			background: $accent;
-			display: flex;
-			flex-flow: row wrap;
-			justify-content: center;
+			@include pageBanner();
+			padding-bottom: 6.5rem;
 
 			&__wrapper {
-				max-width: 960px;
-				margin: 0 0 2.5rem;
+				position: relative;
+				z-index: 2;
+				max-width: $container-narrow;
+				margin: 0 auto;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				text-align: center;
+				gap: 1.15rem;
 			}
 		}
 
 		&__title {
-			font-size: 3em;
-			text-align: center;
-			color: $background--light;
+			margin: 0;
+			color: var(--iob-hero-text);
+			font-size: clamp(2rem, 4.8vw, 3.4rem);
+			line-height: 1.06;
 
-			@include fatUnderline();
-
-			@media (max-width: $brk--phone) {
-				font-size: 2.6em;
-			}
+			@include diagonalAccent(var(--iob-secondary), 76px, 6px);
 		}
 
 		&__meta {
-			color: white;
-			margin: 0 0 2rem;
-			text-align: center;
-			flex-basis: 100%;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: center;
+			gap: 0.75rem 1.5rem;
+			color: var(--iob-hero-text);
+			opacity: 0.9;
+			font-size: 1rem;
+			font-weight: 600;
+
+			.fa {
+				color: var(--iob-secondary);
+				margin-right: 0.4rem;
+			}
 		}
 
 		&__categories {
-			color: white;
-			margin: 0 0 2rem;
-			text-align: center;
-			flex-basis: 100%;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 0.5rem;
 
 			a {
-				padding: .4rem .8rem;
-				border-radius: 2rem;
-				color: white;
-				background: $accent--secondary;
+				display: inline-block;
+				padding: 0.35rem 0.85rem;
+				background: var(--iob-tile-accent);
+				color: var(--iob-tile-accent-text);
+				font-family: $font--heavy;
+				font-size: 0.78rem;
+				font-weight: 800;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
 				text-decoration: none;
+				clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+				transition: background-color $transition--fast;
 
-				&:hover {
-					background: darken($accent--secondary, 10%);
+				&:hover,
+				&:focus-visible {
+					background: var(--iob-tile-accent-hover);
+					color: var(--iob-tile-accent-text);
 				}
 			}
 		}
 
+		&__thumb {
+			position: relative;
+			z-index: 3;
+			max-width: $container-narrow;
+			margin: -3.5rem auto 0;
+			padding: 0 $pad;
+		}
+
 		&__img {
+			display: block;
 			width: 100%;
 			height: auto;
-			max-width: 768px;
-			margin: 0 auto -5rem;
-			display: block;
+			border-bottom: 4px solid var(--iob-tile-accent);
+			box-shadow: 0 20px 48px rgba(22, 22, 22, 0.15);
 		}
 
 		&__wrapper {
+			max-width: $container-narrow;
 			margin: 0 auto;
-			max-width: 768px;
-			padding: 2*$pad $pad;
+			padding: clamp(2.5rem, 5vw, 3.75rem) $pad;
+			font-size: 1.0625rem;
+			line-height: 1.8;
+			text-align: left;
+
+			.button--facebook {
+				margin-bottom: 1.75rem;
+			}
 		}
 	}
 }
 
-
-
-
-
 /*-------------------------------------*\
-	Event sign-up styles
+	Event Sign-up Form
 \*-------------------------------------*/
 .event-signup {
+	margin-top: 2rem;
+	padding: 2rem;
+	background: var(--iob-surface);
+	border: 1px solid var(--iob-border);
+	border-top: 4px solid var(--iob-accent);
+	text-align: left;
+
 	&__message {
-		padding: 1.2rem;
-		margin: 1.2rem 0;
+		padding: 1rem 1.25rem;
+		margin: 0 0 1.25rem;
+		font-weight: 600;
+		font-size: 0.95rem;
+		border-left: 4px solid transparent;
 
 		&--failed {
-			color: $hex--warning;
-			background-color: lighten($hex--warning, 47%);
-			border: 1px solid $hex--warning;
+			color: color.adjust($hex--warning, $lightness: -12%);
+			background-color: color.adjust($hex--warning, $lightness: 44%);
+			border-left-color: $hex--warning;
 		}
 
 		&--success {
-			color: $hex--success;
-			background-color: lighten($hex--success, 74%);
-			border: 1px solid $hex--success;
+			color: color.adjust($hex--success, $lightness: -14%);
+			background-color: color.adjust($hex--success, $lightness: 60%);
+			border-left-color: $hex--success;
 		}
 	}
 
 	label {
 		display: block;
+		margin-bottom: 0.35rem;
+		font-family: $font--heavy;
+		font-size: 0.85rem;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--iob-ink);
+	}
+
+	p {
+		margin: 0 0 0.4rem;
+		font-size: 0.85rem;
+		color: var(--iob-ink-muted);
 	}
 
 	input {
-		background: $background--light;
-		border: none;
-		margin-bottom: 1.2rem;
+		display: block;
+		width: 100%;
+		padding: 0.75rem 0.9rem;
+		margin-bottom: 1.25rem;
+		background: var(--iob-bg);
+		border: 1px solid var(--iob-border);
+		border-radius: 0;
+		font-family: $font--light;
+		font-size: 1rem;
+		color: var(--iob-ink);
+		transition: border-color $transition--fast, box-shadow $transition--fast;
 
-		&[type=text], &[type=email], &[type=tel] {
-			border-bottom: 1px solid black;
-		}
-
-		&:focus, &:hover, &:active {
+		&:focus {
 			outline: none;
-			border-bottom: 1px solid $accent;
+			border-color: var(--iob-accent);
+			box-shadow: 0 0 0 3px rgba(237, 43, 131, 0.14);
 		}
 	}
 
 	.button {
-		display: block;
+		margin-top: 0.5rem;
 	}
 
 	&--sending {
 		.button {
 			pointer-events: none;
+			opacity: 0.8;
+
 			&--loading {
 				display: inline-block;
-				animation: rotating 1.5s linear infinite;
+				animation: rotating 1.2s linear infinite;
 			}
 		}
 	}
@@ -220,6 +355,7 @@
 	&--success {
 		.button {
 			pointer-events: none;
+
 			&--success {
 				display: inline-block;
 			}
@@ -227,34 +363,49 @@
 	}
 }
 
-
-
-
 /*-------------------------------------*\
-	Unsubscribe from event page styles
+	Unsubscribe Page
 \*-------------------------------------*/
 .unsubscribe {
-	background: $accent;
-	padding: 10% 15%;
+	@include pageBanner();
+	min-height: 55vh;
+	display: flex;
+	align-items: center;
+
+	&__inner {
+		position: relative;
+		z-index: 2;
+		max-width: $container-narrow;
+		width: 100%;
+		margin: 0 auto;
+	}
 
 	p {
-		color: white;
+		color: var(--iob-hero-text);
+		opacity: 0.85;
 	}
 
 	&__url {
-		color: white;
+		color: var(--iob-secondary);
+		font-weight: 800;
 
-		&:hover, &:focus {
-			color: $accent;
-			text-decoration: underline;
+		&:hover,
+		&:focus-visible {
+			color: var(--iob-hero-text);
 		}
 	}
 
-	&__title, &__sub-title {
-		color: white;
+	&__title {
+		color: var(--iob-hero-text);
+		margin-bottom: 1rem;
 	}
 
 	&__sub-title {
-		font-size: 1.4em;
+		color: var(--iob-hero-text);
+		opacity: 0.88;
+		font-size: 1.2rem;
+		font-weight: 500;
+		line-height: 1.55;
+		margin: 0 0 1.75rem;
 	}
 }

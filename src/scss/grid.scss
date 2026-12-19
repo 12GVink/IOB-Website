@@ -1,50 +1,94 @@
-// Grid
-$pad: 1rem;
+@use 'variables' as *;
 
-//breakpoints
-$brk--real-phone: 568px;
-$brk--phone: 768px;
-$brk--tablet: 992px;
-$brk--desktop: 1200px;
-$brk--large-desktop: 1920px;
+:root {
+	--iob-accent: #{$accent};
+	--iob-accent-hover: #{$accent--hover};
+	--iob-accent-text: #ffffff;
+	--iob-secondary: #{$accent--secondary};
+	--iob-secondary-hover: #{$accent--secondary-hover};
+	--iob-secondary-text: #ffffff;
+	--iob-tile-accent: #{$accent};
+	--iob-tile-accent-hover: #{$accent--hover};
+	--iob-tile-accent-text: #ffffff;
+	--iob-social-bg: #{$social-default};
+	--iob-social-hover: #{$social-default-hover};
+	--iob-social-text: #ffffff;
+	--iob-heading: #{$heading};
+	--iob-ink: #{$ink};
+	--iob-ink-muted: #{$ink--muted};
+	--iob-link: #{$accent};
+	--iob-link-hover: #{$accent--hover};
+	--iob-tile-title: #{$heading};
+	--iob-nav-text: #ffffff;
+	--iob-hero-text: #{$hero-text};
+	--iob-footer-text: #{$footer-text};
+	--iob-bg: #{$background--light};
+	--iob-surface: #{$surface};
+	--iob-surface-alt: #{$surface--alt};
+	--iob-border: #{$border--light};
+	--iob-banner-bg: #161616;
+	--iob-dark: #{$background--gray};
+	--iob-dark-elevated: #{$background--gray-elevated};
+	--iob-success: #{$hex--success};
+	--iob-warning: #{$hex--warning};
+}
 
 .section {
+	padding: 0 $pad;
+
 	&__title {
 		display: inline-block;
 		margin: 0;
+		color: var(--iob-heading);
+		font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+		font-weight: 900;
+		letter-spacing: -0.025em;
+		line-height: 1.08;
 
 		&__wrapper {
+			max-width: $container-max;
+			margin: 0 auto;
+			padding: clamp(3rem, 6vw, 4.75rem) $pad 1.5rem;
 			display: flex;
-			flex-flow: column wrap;
+			flex-direction: column;
 			align-items: center;
+			text-align: center;
+			gap: 1rem;
+
+			&--narrow {
+				max-width: $container-narrow;
+			}
 		}
 	}
 
 	&__subtitle {
 		flex-basis: 100%;
-		flex-grow: 1;
+		color: var(--iob-secondary);
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-size: 0.85rem;
 	}
 
 	&__wrapper {
-		display: flex;
-		flex-flow: row wrap;
-		justify-content: center;
-		align-items: flex-start;
-		padding: 2*$pad $pad;
-		max-width: 960px;
+		max-width: $container-max;
 		margin: 0 auto;
+		padding: 1rem 0 clamp(3rem, 6vw, 4.5rem);
+		text-align: left;
 
-		p, img {
-			width: 100%;
+		img {
+			max-width: 100%;
 			height: auto;
 		}
 	}
 
 	&__link {
 		&__wrapper {
+			grid-column: 1 / -1;
 			flex-basis: 100%;
 			display: flex;
-			justify-content: center;
+			justify-content: flex-start;
+			margin-top: 2.25rem;
 		}
 	}
 }

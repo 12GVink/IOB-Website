@@ -1,40 +1,58 @@
-function createListSucceeds(form, data) {
-	// Reveal the message that sending was succesful
-	var list = data.join("<br />");
+import { formFails } from './formhandling.js';
+
+function createListSucceeds($, form, data) {
+	var items = Array.isArray(data) ? data : [];
 	var successMessage = $('<div>');
 	successMessage.addClass('event-signup__message event-signup__message--success');
-	successMessage.html(list);
+
+	items.forEach(function (item, index) {
+		if (index > 0) {
+			successMessage.append(document.createElement('br'));
+		}
+		successMessage.append(document.createTextNode(String(item)));
+	});
+
 	form.append(successMessage);
 	form.addClass('show-participants--success');
 	form.removeClass('show-participants--sending');
 }
 
-function show_participants () {
-	$(document).on('submit' , 'form.show-participants', function(e) {
-
+export function showParticipants($) {
+	$(document).on('submit', 'form.show-participants', function (e) {
 		e.preventDefault();
+
+		if (typeof wpjs_object === 'undefined' || !wpjs_object.ajaxurl) {
+			return;
+		}
 
 		var form = $(this);
 		var data = new FormData(form[0]);
 
-		// send the request to the server
+		if (wpjs_object.participantsNonce && !data.has('participants_nonce')) {
+			data.append('participants_nonce', wpjs_object.participantsNonce);
+		}
+
+		form.find('.event-signup__message').remove();
+		form.addClass('show-participants--sending');
+
 		$.ajax({
 			url: wpjs_object.ajaxurl,
 			type: 'POST',
-			dataType: 'JSON',
+			dataType: 'json',
 			data: data,
 			processData: false,
 			contentType: false,
-			success: function(data) {
-				if (data['success'] === false) {
-					formFails(form, data);
+			success: function (response) {
+				if (!response || response.success === false) {
+					formFails($, form, response);
 				} else {
-					createListSucceeds(form, data);
+					createListSucceeds($, form, response);
 				}
 			},
-			error: function(data) {
-				formFails(form, data);
-			}
+			error: function (jqXHR) {
+				var response = jqXHR && jqXHR.responseJSON ? jqXHR.responseJSON : null;
+				formFails($, form, response);
+			},
 		});
-	})
-};
+	});
+}

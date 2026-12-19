@@ -1,199 +1,241 @@
-/*-------------------------------------*\
-	IOB-WEBSITE WORDPRESS THEME: COMPANIES
-	See style.css for the WP info.
-	- Nils Westhoff
-
-	companies.scss:
-	+ front-page styles
-	+ companies archive styles
-	+ single company styles
-\*-------------------------------------*/
-
-
-
-
+@use 'variables' as *;
 
 /*-------------------------------------*\
-	Front-page styles
+	COMPANIES (svid.nl Modern Grid & Cards)
 \*-------------------------------------*/
+
+.section-band {
+	&--alt {
+		background: var(--iob-surface-alt);
+	}
+}
+
+.section__wrapper--companies {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.25rem;
+
+	@media (min-width: $brk--phone) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	@media (min-width: $brk--tablet) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
 
 .company {
 	&--small {
-		flex-basis: 25%;
-		flex-flow: column wrap;
-		padding: $pad;
 		display: flex;
-		justify-content: flex-start;
+		flex-direction: column;
+		background: var(--iob-surface);
+		border: 1px solid var(--iob-border);
+		border-bottom: 3px solid transparent;
+		transition: transform $transition--fast, box-shadow $transition--fast, border-color $transition--fast;
+
+		&:hover {
+			transform: translateY(-4px);
+			border-bottom-color: var(--iob-tile-accent);
+			box-shadow: 0 14px 32px rgba(22, 22, 22, 0.08);
+		}
 
 		&__thumb {
 			position: relative;
-			box-sizing: content-box;
-			background: white;
-			width: 100%;
-
-			&:before {
-				content: "";
-				float: left;
-				padding-top: 100%;
-			}
-		}
-
-		img {
-			padding: $pad;
-			max-width: 100%;
-			max-height: 100%;
-
-			position: absolute;
-			top: 0;
-			bottom: 0;
-			left: 0;
-			right: 0;
-			margin: auto;
-		}
-
-		@media (max-width: $brk--phone) {
-			flex-basis: 50%;
-			padding: $pad/2;
-		}
-	}
-}
-
-
-
-
-
-/*-------------------------------------*\
-	Archive styles
-\*-------------------------------------*/
-
-.company {
-	&--archive {
-		&__top {
-			padding: .1rem 5%;
-			margin: 0;
-			background: $accent;
 			display: flex;
+			align-items: center;
 			justify-content: center;
-		}
+			aspect-ratio: 4 / 3;
+			width: 100%;
+			padding: 1.5rem;
+			background: #fff;
+			text-decoration: none;
 
-		&__title {
-			font-size: 4em;
-			line-height: 1em;
-			color: $background--light;
-
-			@include fatUnderline();
-
-			@media (max-width: $brk--phone) {
-				font-size: 2.6em;
+			img {
+				max-width: 100%;
+				max-height: 100%;
+				width: auto;
+				height: auto;
+				object-fit: contain;
 			}
 		}
 
-		&__descr {
-			font-size: 1.3em;
+		&__placeholder {
+			font-family: $font--heavy;
+			font-weight: 800;
+			font-size: 1.05rem;
+			color: var(--iob-tile-title);
+			text-align: center;
 		}
-	}
-}
 
-.company {
-	&--small {
+		&__body {
+			display: flex;
+			flex-direction: column;
+			flex: 1;
+			padding: 1.15rem 1.25rem 1.35rem;
+			border-top: 1px solid var(--iob-border);
+		}
+
 		&__title {
-			font-size: 1.2em;
-			width: 100%;
-			margin: 0.8rem 0 .4rem;
+			margin: 0 0 0.35rem;
+			font-size: 1.1rem;
+			font-weight: 800;
+			line-height: 1.25;
 
 			a {
+				color: var(--iob-tile-title);
 				text-decoration: none;
-				color: black;
 
-				&:hover, &:focus {
-					text-decoration: underline;
+				&:hover,
+				&:focus-visible {
+					color: var(--iob-tile-accent);
 				}
 			}
 		}
 
 		&__type {
-			font-size: .8em;
-			margin: .4rem 0;
+			display: block;
+			margin: 0 0 0.9rem;
+			font-size: 0.85rem;
+			color: var(--iob-ink-muted);
+			line-height: 1.4;
 		}
 
 		&__link {
-			font-size: .8em;
-			margin: .4rem 0;
-			width: 100%;
-
+			margin-top: auto;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+			font-family: $font--heavy;
+			font-size: 0.82rem;
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: var(--iob-tile-accent);
 			text-decoration: none;
-			color: $accent--secondary;
 
-			&:hover, &:focus {
-				color: darken($accent--secondary, 15%);
-				text-decoration: underline;
+			.fa {
+				transition: transform $transition--fast;
+			}
+
+			&:hover,
+			&:focus-visible {
+				color: var(--iob-tile-accent-hover);
+
+				.fa {
+					transform: translateX(4px);
+				}
 			}
 		}
 	}
 }
 
+/*-------------------------------------*\
+	Archive Header
+\*-------------------------------------*/
 
+.company {
+	&--archive {
+		&__top {
+			@include pageBanner();
+		}
 
+		&__inner {
+			position: relative;
+			z-index: 2;
+			max-width: $container-max;
+			margin: 0 auto;
+		}
 
+		&__title {
+			margin: 0;
+			color: var(--iob-hero-text);
+			font-size: clamp(2.25rem, 5vw, 3.75rem);
+			line-height: 1.05;
+
+			@include diagonalAccent(var(--iob-secondary), 80px, 6px);
+		}
+	}
+}
 
 /*-------------------------------------*\
-	Single company styles
+	Single Company
 \*-------------------------------------*/
 
 .company {
 	&--single {
 		&__top {
-			width: 100%;
-			padding: 2rem 0;
-			margin: 0 0 2.5rem;
-			background: $accent;
-			display: flex;
-			flex-flow: row wrap;
-			justify-content: center;
-		}
+			@include pageBanner();
 
-		&__title {
-			font-size: 1em;
-			text-align: center;
-			color: $background--light;
-			display: inline;
-
-			@media (max-width: $brk--phone) {
-				font-size: 2.6em;
+			&__wrapper {
+				position: relative;
+				z-index: 2;
+				max-width: $container-max;
+				margin: 0 auto;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				text-align: center;
+				gap: 1.5rem;
 			}
 		}
 
-		&__meta {
-			color: white;
-			margin: 2rem 0;
-			text-align: center;
-			flex-basis: 100%;
-		}
-
-		&__url {
-			text-align: center;
-		}
-
 		&__thumb {
-			flex-basis: 100%;
+			width: 100%;
+			display: flex;
+			justify-content: center;
 		}
 
 		&__img {
 			width: 100%;
-			max-width: 18rem;
+			max-width: 16rem;
+			max-height: 10rem;
+			object-fit: contain;
 			height: auto;
-			margin: 0 auto;
 			display: block;
-			background: white;
-			padding: 1.2rem;
-			box-shadow: 0 0.1rem 0.4rem rgba(0,0,0,0.2);
-			border-radius: .3rem;
+			background: #fff;
+			padding: 1.5rem;
+			border-bottom: 4px solid var(--iob-tile-accent);
+			box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+		}
+
+		&__meta {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0.65rem;
+		}
+
+		&__title {
+			margin: 0;
+			color: var(--iob-hero-text);
+			font-size: clamp(2rem, 4.5vw, 3.25rem);
+			line-height: 1.08;
+		}
+
+		&__type {
+			display: inline-block;
+			padding: 0.3rem 0.9rem;
+			background: rgba(255, 255, 255, 0.1);
+			border-left: 3px solid var(--iob-tile-accent);
+			color: var(--iob-hero-text);
+			font-size: 0.9rem;
+			font-weight: 700;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+		}
+
+		&__url {
+			margin-top: 0.25rem;
 		}
 
 		&__wrapper {
+			max-width: $container-narrow;
 			margin: 0 auto;
-			max-width: 768px;
-			padding: 2*$pad $pad;
+			padding: clamp(2.5rem, 5vw, 4rem) $pad;
+			font-size: 1.0625rem;
+			line-height: 1.8;
+			text-align: left;
 		}
 	}
 }

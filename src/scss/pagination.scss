@@ -1,35 +1,40 @@
-/*-------------------------------------*\
-	IOB-WEBSITE WORDPRESS THEME: Pagination
-	See style.css for the WP info.
-	- Nils Westhoff
-
-	pagination.scss:
-	+ pagination styles
-\*-------------------------------------*/
-
-
-
-
-
+@use 'variables' as *;
 
 /*-------------------------------------*\
-	Pagination container
+	Pagination (Sharp svid.nl Style)
 \*-------------------------------------*/
 .pagination {
-	text-align: center;
-	padding: 0 0 2rem;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0 0 2.5rem;
 }
 
-.page-numbers { // Wordpress doesn’t allow custom classes :DDDD
-	padding: .2em .5em;
-	display: inline-block;
-	border: 1px solid $accent;
-	color: $accent;
+.page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.5rem;
+	height: 2.5rem;
+	padding: 0 0.75rem;
+	border: 1px solid var(--iob-border);
+	border-radius: 0;
+	background: var(--iob-surface);
+	color: var(--iob-ink);
+	font-family: $font--heavy;
+	font-weight: 800;
+	font-size: 0.9rem;
 	text-decoration: none;
-	border-radius: 2rem;
+	transition: background-color $transition--fast, border-color $transition--fast, color $transition--fast;
 
-	&.current, &:hover, &:focus {
-		background: $accent;
-		color: white;
+	&.current,
+	&:hover,
+	&:focus-visible {
+		background: var(--iob-accent);
+		border-color: var(--iob-accent);
+		color: var(--iob-accent-text);
+		outline: none;
 	}
 }
