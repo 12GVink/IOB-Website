@@ -1,37 +1,24 @@
 {
-	"name": "IOB-Website",
-	"version": "0.0.1",
-	"description": "",
-	"main": "index.js",
+	"name": "iob-website",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Custom WordPress theme for the IDE Business Fair (IOB)",
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1"
+		"build": "node scripts/build.mjs",
+		"dev": "node scripts/build.mjs --watch"
 	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/studieverenigingid/IOB-Website.git"
 	},
-	"author": "",
+	"author": "Guido Vink",
 	"license": "ISC",
 	"bugs": {
 		"url": "https://github.com/studieverenigingid/IOB-Website/issues"
 	},
 	"homepage": "https://github.com/studieverenigingid/IOB-Website#readme",
 	"devDependencies": {
-		"gulp": "*",
-		"gulp-autoprefixer": "*",
-		"gulp-cache": "*",
-		"gulp-concat": "*",
-		"gulp-imagemin": "^7.0.1",
-		"gulp-plumber": "*",
-		"gulp-sass": "*",
-		"gulp-sourcemaps": "*",
-		"gulp-terser": "*",
-		"gulp-rename": "*",
-		"fancy-log": "*",
-		"ansi-colors": "*",
-		"sass": "*"
-	},
-	"dependencies": {
-		"natives": "^1.1.6"
+		"esbuild": "^0.25.0",
+		"sass": "^1.86.0"
 	}
 }

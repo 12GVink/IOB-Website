@@ -1,20 +1,24 @@
 <?php
 	get_header();
-	if(have_posts()) : while(have_posts()) : the_post();
+	if ( have_posts() ) :
+		while ( have_posts() ) :
+			the_post();
 ?>
 
 	<main class="fair__top">
-		<h1 class="fair__title"><span><?php the_title(); ?></span></h1>
+		<div class="fair__inner">
+			<h1 class="fair__title"><span><?php the_title(); ?></span></h1>
+		</div>
 	</main>
 
 	<div class="section">
 		<div class="section__wrapper">
-			<p class="fair__descr"><?php echo get_the_formatted_content(); ?></p>
+			<div class="fair__descr"><?php echo get_the_formatted_content(); ?></div>
 		</div>
 	</div>
 
 <?php
-	endwhile;
+		endwhile;
 	endif;
 	get_footer();
 ?>
